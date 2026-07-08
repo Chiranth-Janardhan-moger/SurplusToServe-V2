@@ -1,0 +1,17 @@
+{
+  "name": "surplustoserve",
+  "version": "1.0.0",
+  "description": "SurplusToServe fullstack application",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix project",
+    "dev:backend": "npm start --prefix backend",
+    "dev:frontend": "npm run dev --prefix project",
+    "dev": "npx concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
