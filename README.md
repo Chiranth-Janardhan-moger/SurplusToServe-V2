@@ -1,52 +1,51 @@
-# 🍲 SurplusToServe
+# SurplusToServe
 
-> **Connecting surplus food with those in need.**
+> Connecting surplus food with those in need.
 
-SurplusToServe is a modern, full-stack web application designed to bridge the gap between food donors and NGOs. By leveraging real-time location mapping and automated SMS notifications, we ensure that excess food reaches the right hands as quickly as possible.
-
----
-
-## 🚀 Tech Stack
-
-We rebuilt this frontend from the ground up to utilize a modern, scalable JavaScript ecosystem.
-
-### **Frontend (Client)**
-- **React.js (v18)** - Component-driven UI library
-- **Vite** - Blazing fast frontend tooling and bundler
-- **TailwindCSS** - Utility-first CSS framework for rapid UI styling
-- **Framer Motion** - Fluid, production-ready animations
-- **React Router** - Seamless single-page application (SPA) routing
-- **Lucide & React Icons** - Modern iconography
-
-### **Backend (Server)**
-- **Node.js & Express.js** - High-performance backend API
-- **MongoDB & Mongoose** - NoSQL database for flexible data modeling (Migrated from MySQL)
-- **JSON Web Tokens (JWT) & bcrypt** - Secure user authentication and password hashing
-- **Socket.io** - Real-time bidirectional event-based communication
-- **Twilio API** - Automated SMS notifications to alert NGOs of new donations
-- **OpenCage API** - Reverse geocoding to automatically resolve map coordinates to addresses
+SurplusToServe is a full-stack web application designed to bridge the gap between food donors and non-governmental organizations (NGOs). By leveraging real-time location mapping and automated SMS notifications, the platform ensures that excess food is directed to the appropriate channels as efficiently as possible.
 
 ---
 
-## 🛠️ Getting Started
+## Architecture Overview
+
+The project is built on a modern JavaScript stack, ensuring high performance, scalability, and ease of maintenance.
+
+### Frontend
+- **React.js (v18)**: Component-driven UI library.
+- **Vite**: High-performance frontend tooling and bundler.
+- **TailwindCSS**: Utility-first CSS framework for rapid and responsive UI styling.
+- **Framer Motion**: Production-ready animation library.
+- **React Router**: Single-page application (SPA) routing.
+
+### Backend
+- **Node.js & Express.js**: High-performance backend REST API.
+- **MongoDB & Mongoose**: NoSQL database for flexible data modeling.
+- **JSON Web Tokens (JWT) & bcrypt**: Secure user authentication and password hashing.
+- **Socket.io**: Real-time bidirectional event-based communication.
+- **Twilio API**: Automated SMS notifications to alert NGOs of new donations.
+- **OpenCage API**: Reverse geocoding to automatically resolve map coordinates to physical addresses.
+
+---
+
+## Getting Started
 
 ### 1. Prerequisites
-Ensure you have the following installed on your local machine:
+Ensure you have the following installed on your local environment:
 - **Node.js** (v18.x or higher)
-- **MongoDB** (Running locally on default port `27017`)
+- **MongoDB** (Running locally on the default port `27017`)
 
 ### 2. Installation
-Clone the repository and install all dependencies for both the frontend and the backend.
+Clone the repository and install all dependencies for both the frontend and the backend from the root directory.
 
 ```bash
-# Install dependencies for both frontend and backend automatically
+# Install dependencies for both frontend and backend concurrently
 npm run install:all
 ```
 
 ### 3. Environment Configuration
-The backend requires environment variables to function correctly. A default configuration is provided, but you must configure your API keys if you want SMS and Geocoding features.
+The backend requires environment variables to function correctly. A default configuration is provided, but you must configure your API keys if you want to utilize the SMS and Geocoding features.
 
-Navigate to `backend/.env` and configure:
+Navigate to `backend/.env` and configure the following parameters:
 ```env
 PORT=4040
 MONGODB_URI=mongodb://127.0.0.1:27017/surplustoserve
@@ -59,33 +58,29 @@ TWILIO_PHONE_NUMBER=your_twilio_phone_number
 OPENCAGE_API_KEY=your_opencage_key
 ```
 
-### 4. Running the frontend Locally
-You do **not** need to open two separate terminals! We use `concurrently` to start everything up at once.
+### 4. Running the Project Locally
+The project utilizes `concurrently` to start both environments simultaneously. From the root directory, execute:
 
-From the root directory, simply run:
 ```bash
 npm run dev
 ```
 
-- 🌍 **Frontend Application:** `http://localhost:5173`
-- 🔌 **Backend API Engine:** `http://localhost:4040`
+- **Frontend Application:** `http://localhost:5173`
+- **Backend API:** `http://localhost:4040`
 
 ---
 
-## 📂 frontend Structure
+## Project Structure
 
 ```text
-📦 SurplusToServe
- ┣ 📂 backend          # Express.js REST API & MongoDB Models
- ┃ ┣ 📜 server.js      # Main entry point for the backend
- ┃ ┣ 📜 .env           # Environment variables
- ┃ ┗ 📜 package.json   # Backend dependencies
- ┣ 📂 frontend          # React + Vite Frontend application
- ┃ ┣ 📂 src            # React components, pages, and hooks
- ┃ ┣ 📜 vite.config.ts # Vite configuration
- ┃ ┗ 📜 package.json   # Frontend dependencies
- ┗ 📜 package.json     # Root workspace configuration (concurrent scripts)
+SurplusToServe/
+ |-- backend/          # Express.js REST API & MongoDB Models
+ |   |-- server.js     # Main entry point for the backend
+ |   |-- .env          # Environment variables
+ |   |-- package.json  # Backend dependencies
+ |-- frontend/         # React + Vite Frontend application
+ |   |-- src/          # React components, pages, and hooks
+ |   |-- vite.config.ts
+ |   |-- package.json  # Frontend dependencies
+ |-- package.json      # Root workspace configuration (concurrent scripts)
 ```
-
----
-*Made with ❤️ to eliminate food waste.*
