@@ -8,7 +8,7 @@ SurplusToServe is a modern, full-stack web application designed to bridge the ga
 
 ## 🚀 Tech Stack
 
-We rebuilt this project from the ground up to utilize a modern, scalable JavaScript ecosystem.
+We rebuilt this frontend from the ground up to utilize a modern, scalable JavaScript ecosystem.
 
 ### **Frontend (Client)**
 - **React.js (v18)** - Component-driven UI library
@@ -59,7 +59,7 @@ TWILIO_PHONE_NUMBER=your_twilio_phone_number
 OPENCAGE_API_KEY=your_opencage_key
 ```
 
-### 4. Running the Project Locally
+### 4. Running the frontend Locally
 You do **not** need to open two separate terminals! We use `concurrently` to start everything up at once.
 
 From the root directory, simply run:
@@ -72,7 +72,7 @@ npm run dev
 
 ---
 
-## 📂 Project Structure
+## 📂 frontend Structure
 
 ```text
 📦 SurplusToServe
@@ -80,7 +80,7 @@ npm run dev
  ┃ ┣ 📜 server.js      # Main entry point for the backend
  ┃ ┣ 📜 .env           # Environment variables
  ┃ ┗ 📜 package.json   # Backend dependencies
- ┣ 📂 project          # React + Vite Frontend application
+ ┣ 📂 frontend          # React + Vite Frontend application
  ┃ ┣ 📂 src            # React components, pages, and hooks
  ┃ ┣ 📜 vite.config.ts # Vite configuration
  ┃ ┗ 📜 package.json   # Frontend dependencies
